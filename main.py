@@ -88,7 +88,7 @@ if not st.session_state.api_key_configured:
         if api_key:
             try:
                 genai.configure(api_key=api_key)
-                model = genai.GenerativeModel('gemini-1.5-pro')
+                model = genai.GenerativeModel("gemini-3.5-flash-lite")
                 model.generate_content("test")
                 st.session_state.api_key = api_key
                 st.session_state.api_key_configured = True
@@ -107,7 +107,7 @@ selected_figure = st.sidebar.selectbox("채팅할 인물:", list(personas.keys()
 # 챗봇 초기화
 if 'chat_bot' not in st.session_state:
     st.session_state.chat_bot = genai.GenerativeModel(
-        'gemini-1.5-pro', safety_settings=safety_settings
+        'gemini-3.5-flash-lite', safety_settings=safety_settings
     ).start_chat(history=[])
 
 if 'messages' not in st.session_state:
